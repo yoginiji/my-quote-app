@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quote Generator</title>
+<style>
+/* A modern, clean font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+body {
+font-family: 'Poppins', sans-serif;
+background-color: #f4f4f9;
+color: #333;
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+margin: 0;
+padding: 20px;
+box-sizing: border-box;
+}
+
+/* The main container for our app */
+#app-container {
+background-color: #ffffff;
+border-radius: 12px;
+padding: 40px 50px;
+box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+width: 100%;
+max-width: 600px;
+text-align: center;
+}
+
+/* The quote text itself */
+#quote-text {
+font-size: 1.5em; /* 24px */
+font-weight: 600;
+min-height: 100px; /* Prevents layout shift */
+margin-bottom: 10px;
+}
+
+/* The author of the quote */
+#quote-author {
+font-size: 1.1em; /* 18px */
+font-style: italic;
+color: #555;
+margin-bottom: 30px;
+}
+
+/* The main button */
+#new-quote-btn {
+background-color: #007BFF;
+color: white;
+border: none;
+padding: 12px 25px;
+font-size: 1em; /* 16px */
+font-weight: 600;
+border-radius: 8px;
+cursor: pointer;
+transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* A subtle effect when hovering over the button */
+#new-quote-btn:hover {
+background-color: #0056b3;
+transform: translateY(-2px); /* Lifts the button slightly */
+}
+</style>
+</head>
+<body>
+
+<div id="app-container">
+<div id="quote-display">
+<p id="quote-text">This is a sample quote to get us started.</p>
+<p id="quote-author">- Sample Author</p>
+</div>
+<button id="new-quote-btn">New Quote</button>
+</div>
+
+<script>
+// Get references to our HTML elements
+const quoteTextElement = document.getElementById('quote-text');
+const quoteAuthorElement = document.getElementById('quote-author');
+const newQuoteButton = document.getElementById('new-quote-btn');
+
+// This is our "database" of quotes for Level 1
+// It's an array of objects. Each object has a 'text' and 'author'.
+const quotes = [
+{
+text: "The only way to do great work is to love what you do.",
+author: "- Steve Jobs"
+},
+{
+text: "The purpose of our lives is to be happy.",
+author: "- Dalai Lama"
+},
+{
+text: "Get busy living or get busy dying.",
+author: "- Stephen King"
+},
+{
+text: "You only live once, but if you do it right, once is enough.",
+author: "- Mae West"
+},
+{
+text: "Strive not to be a success, but rather to be of value.",
+author: "- Albert Einstein"
+}
+];
+
+let currentQuoteIndex = -1; // Keep track of the currently displayed quote
+
+// Function to get a new random quote
+function displayNewQuote() {
+let randomIndex;
+// A simple loop to make sure we don't show the same quote twice in a row
+do {
+randomIndex = Math.floor(Math.random() * quotes.length);
+} while (randomIndex === currentQuoteIndex);
+
+currentQuoteIndex = randomIndex;
+const randomQuote = quotes[randomIndex];
+
+// Update the HTML content
+quoteTextElement.textContent = randomQuote.text;
+quoteAuthorElement.textContent = randomQuote.author;
+}
+
+// Add an event listener to our button.
+// When the button is clicked, it will call the displayNewQuote function.
+newQuoteButton.addEventListener('click', displayNewQuote);
+
+// Display a random quote when the page first loads
+displayNewQuote();
+</script>
+
+</body>
+</html>
